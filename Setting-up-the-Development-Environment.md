@@ -41,5 +41,16 @@ Install a **Java Development Kit, 32 bit**. AOO on Windows is only 32 bit and wi
     * Publish the extension on the Apache OpenOffice website
     For development purposes, the most useful context menu item will be *Debug the extension in Apache Open Office*. This will temporarily install the current build of the plugin in Open Office (it will replace any existing installation of the plugin, at least temporarily). Allow it to do so, accept the license agreement, and then once the installation is complete go ahead and close the extensions window. Open Office should open (or at least the initial suite interface, where you can choose to create a new document). You should now find the new BibleGet menu! And a floating toolbar with the same items as in the top level menu. And any debug information (such as `System.out.println` calls) will be output to the Netbeans console.
 
-----
+***
+
 **NOTE 7 October 2020**: my initial development environment is working fine with the current setup. However, when trying to recreate the environment on my office PC by pulling from the repository, I am finding that the derby database is not being populated with the metadata information from the BibleGet servers. I have to dig into this and see what the issue is: was something not synched correctly with the repository? Is something missing in the secondary development environment? Is communication with the BibleGet server not succeeding in the secondary environment?
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Here are a couple differences, I will test them tomorrow to see if they make a difference:
+    * the document [Extension_Development_with_IntelliJ_IDEA](https://wiki.openoffice.org/wiki/Extension_Development_with_IntelliJ_IDEA) mentions that, among the jar files needed, are `C:/Program Files/OpenOffice.org 2.2/program/classes/jut.jar` and `C:/Program Files/OpenOffice.org 2.2/program/classes/officebean.jar`. I don't believe this is the issue, for one thing I'm simply including the whole OpenOffice library as is, in both cases, and in both cases these two files don't seem to be present in the included library? Upon inspecting the library, I only see the following JAR files:
+        * `C:/Program Files/OpenOffice.org 2.2/program/classes/juh.jar`
+        * `C:/Program Files/OpenOffice.org 2.2/program/classes/jurt.jar`
+        * `C:/Program Files/OpenOffice.org 2.2/program/classes/ridl.jar`
+        * `C:/Program Files/OpenOffice.org 2.2/program/classes/unoil.jar`
+    Even though those two files are present in the same path along with a whole bunch of other jars (`actually the path is D:\Program Files (x86)\OpenOffice 4\program\classes`).
+    * In my initial development environment, I'm including the whole `Java EE from Glassfish` library, and not just the `javax.json` jar file. I'm guessing this could very well be the issue. Will test tomorrow.
+
+
