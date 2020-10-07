@@ -34,6 +34,12 @@ Install a **Java Development Kit, 32 bit**. AOO on Windows is only 32 bit and wi
     * https://repo1.maven.org/maven2/javax/json/javax.json-api/1.1.4/javax.json-api-1.1.4.jar 
     
     Once these are downloaded and unzipped you can you can simply drag the corresponding JAR files onto the **Libraries** section of the project outline. 
+1. The Development environment should now be complete. Right clicking on the project, there should be some context menu items from the AOO extension for Netbeans (probably near the bottom of the list):
+    * Debug the extension in Apache Open Office
+    * Install the extension in Apache Open Office
+    * Create the OXT file
+    * Publish the extension on the Apache OpenOffice website
+    For development purposes, the most useful context menu item will be *Debug the extension in Apache Open Office*. This will temporarily install the current build of the plugin in Open Office (it will replace any existing installation of the plugin, at least temporarily). Allow it to do so, accept the license agreement, and then once the installation is complete go ahead and close the extensions window. Open Office should open (or at least the initial suite interface, where you can choose to create a new document). You should now find the new BibleGet menu! And a floating toolbar with the same items as in the top level menu. And any debug information (such as `System.out.println` calls) will be output to the Netbeans console.
 
-
-
+----
+**NOTE 7 October 2020**: my initial development environment is working fine with the current setup. However, when trying to recreate the environment on my office PC by pulling from the repository, I am finding that the derby database is not being populated with the metadata information from the BibleGet servers. I have to dig into this and see what the issue is: was something not synched correctly with the repository? Is something missing in the secondary development environment? Is communication with the BibleGet server not succeeding in the secondary environment?
