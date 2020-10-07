@@ -53,6 +53,6 @@ Here are a couple differences, I will test them tomorrow to see if they make a d
     * `C:/Program Files/OpenOffice.org 2.2/program/classes/unoil.jar`
     
     Even though those two files are present in the same path along with a whole bunch of other jars (`actually the path is D:\Program Files (x86)\OpenOffice 4\program\classes`).
-* In my initial development environment, I'm including the whole `Java EE from Glassfish` library, and not just the `javax.json` jar file. I'm guessing this could very well be the issue. Will test tomorrow.
+* In my initial development environment, I'm including the whole `Java EE from Glassfish` library, and not just the `javax.json` jar file. I'm guessing this could very well be the issue. Will test tomorrow. If the library isn't available for any reason, I believe it can be downloaded here: https://www.oracle.com/java/technologies/java-ee-sdk-download.html
 
 
