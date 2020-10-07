@@ -1,6 +1,6 @@
 Welcome to the bibleget-openoffice wiki! Here developers can see how to setup the development environment in order to succeed in building locally the BibleGet plugin for Open Office, and thus proceed to contribute to the development themselves.
 
-This documentation explains how the BibleGet plugin for OpenOffice (and similary for LibreOffice) was created and built, so as to allow for a developer to recreate the build environment. I myself am using a Windows machine for development, so the examples used in this documentation will be using Windows.
+The process is pretty much the same for LibreOffice, which simply uses it's own SDK. I myself am using a Windows machine for development, so the examples used in this documentation will mostly make references to a Windows environment. Anyone using a different environment is welcome to contribute to this wiki and share the information about that environment for other developers.
 
 1. Install **Apache Open Office** . As of the writing of this document, it is AOO 4.1.7. https://www.openoffice.org/download/index.html (click on Download Full Installation).
 1. Install the corresponding **AOO SDK** (the version number should be the same as the Open Office installation). From the same page as above click on the "Software Development Kit" link in the right sidebar: https://openoffice.apache.org/downloads.html 
