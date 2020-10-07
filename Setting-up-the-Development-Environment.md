@@ -23,6 +23,7 @@ Install a **Java Development Kit, 32 bit**. AOO on Windows is only 32 bit and wi
     * Click **Next**
     * Under **Domain**, use the drop-down list to select an existing domain, type in the path to the domain directly in the field, or type the name of a new domain to create (default on Windows was **domain1** for me, I just left the default)
     * Click Finish (you don’t need to enter username or password)
+    
     Once the Glassfish Server is setup, you should be able to find “JAVA DB” among the available libraries.
 1. Fork your own copy of the Github url https://github.com/BibleGet-I-O/bibleget-openoffice.git  
 1. Clone your forked copy into Netbeans: **Team -> Clone** and under **Remote Repository -> Repository URL** paste your forked copy’s repo url, along with your Github user credentials.
@@ -31,6 +32,7 @@ Install a **Java Development Kit, 32 bit**. AOO on Windows is only 32 bit and wi
     * https://downloads.apache.org//commons/lang/binaries/commons-lang3-3.11-bin.zip 
     * https://downloads.apache.org//commons/text/binaries/commons-text-1.9-bin.zip 
     * https://repo1.maven.org/maven2/javax/json/javax.json-api/1.1.4/javax.json-api-1.1.4.jar 
+    
     Once these are downloaded and unzipped you can you can simply drag the corresponding JAR files onto the **Libraries** section of the project outline. 
 
 
