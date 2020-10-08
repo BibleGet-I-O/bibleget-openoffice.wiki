@@ -59,3 +59,13 @@ Here are a couple differences, I will test them tomorrow to see if they make a d
 * If I try downloading Glassfish, and creating a new library from the download: adding the jars from `C:\Users\dorazio\Downloads\glassfish-5.0.1\glassfish5\mq\lib` seems to allow to compile correctly, and it has javax.json, but it still doesn't fix the underlying issue of the derby database not being populated from the online information...
 * If I try creating a new library from the download: when adding the jars from `C:\Users\dorazio\Downloads\glassfish-5.0.1\glassfish5\glassfish\modules` , build goes into error for some reason...
 * I made sure the derby server was not running within Netbeans, to make sure it wasn't keeping a lock on the tables... still didn't fix, even when deleting the tables and letting them get recreated
+* I think I have made some progress, doing more debugging I'm getting this: 
+```
+    ott 08, 2020 2:25:21 PM io.bibleget.HTTPCaller installCert
+    GRAVE: null
+    there seems to have been some trouble installing the certificate
+    Database is initialized too!
+    getMetaData received a valid request for VERSIONS
+    java.security.cert.CertificateException: Could not parse certificate: java.io.IOException: Stream closed
+```
+I had created a manual installation of the Let's Encrypt public certificate in the last release, since it wasn't recognized by my JRE. Theoretically it should be included in the keystore in JRE 1.8, but it still wasn't working on my machine so I created a function to manually install it. Check this function!
