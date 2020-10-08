@@ -55,4 +55,6 @@ Here are a couple differences, I will test them tomorrow to see if they make a d
     Even though those two files are present in the same path along with a whole bunch of other jars (`actually the path is D:\Program Files (x86)\OpenOffice 4\program\classes`).
 * In my initial development environment, I'm including the whole `Java EE from Glassfish` library, and not just the `javax.json` jar file. I'm guessing this could very well be the issue. Will test tomorrow. If the library isn't available for any reason, I believe it can be downloaded here: https://www.oracle.com/java/technologies/java-ee-sdk-download.html
 
-
+**NOTE 8 October 2020**: there is a library `JAVA EE from Glassfish` in the Netbeans 12 setup on my work PC, but it doesn't seem to have `javax.json` ? 
+* If I try downloading Glassfish, and creating a new library from the download: adding the jars from `C:\Users\dorazio\Downloads\glassfish-5.0.1\glassfish5\mq\lib` seems to allow to compile correctly, and it has javax.json, but it still doesn't fix the underlying issue of the derby database not being populated from the online information...
+* If I try creating a new library from the download: when adding the jars from `C:\Users\dorazio\Downloads\glassfish-5.0.1\glassfish5\glassfish\modules` , build goes into error for some reason...
