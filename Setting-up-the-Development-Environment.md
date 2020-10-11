@@ -46,7 +46,7 @@ Since the HTMLEditorKit in Java Swing is quite outdated (doesn't allow for CSS3 
 
 ### Steps to take to make sure the development environment is ready for JCEF
 This development process is taking for granted a Windows environment. The final integration should contemplate compatibility with Linux (both x86 and x64) and MacOS (x64). For development purposes, seeing I mostly have access to Windows machines, I'm testing JCEF integration in a Windows environment (which is only x86 for OpenOffice).
-In the JCEF branch, the necessary `JAR`s for an x86 Windows build should already be included in the `Libraries' folder; make sure they are also referenced in the project's classpath (in Netbeans, right-click on **Libraries** -> **Properties** and make sure the JARs are in the Classpath). These are the necessary JARs:
+In the JCEF branch, the necessary `JAR`s for an x86 Windows build should already be included in the `Libraries` folder; make sure they are also referenced in the project's classpath (in Netbeans, right-click on **Libraries** -> **Properties** and make sure the JARs are in the Classpath). These are the necessary JARs:
 * gluegen-rt.jar
 * gluegen-rt-natives-windows-i586.jar
 * jcef.jar
