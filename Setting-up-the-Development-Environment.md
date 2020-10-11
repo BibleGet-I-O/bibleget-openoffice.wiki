@@ -41,10 +41,10 @@ Install a **Java Development Kit, 32 bit**. AOO on Windows is only 32 bit and wi
     * Publish the extension on the Apache OpenOffice website
     For development purposes, the most useful context menu item will be *Debug the extension in Apache Open Office*. This will temporarily install the current build of the plugin in Open Office (it will replace any existing installation of the plugin, at least temporarily). Allow it to do so, accept the license agreement, and then once the installation is complete go ahead and close the extensions window. Open Office should open (or at least the initial suite interface, where you can choose to create a new document). You should now find the new BibleGet menu! And a floating toolbar with the same items as in the top level menu. And any debug information (such as `System.out.println` calls) will be output to the Netbeans console.
 
-#Development on the JCEF branch
+## Development on the JCEF branch
 Since the HTMLEditorKit in Java Swing is quite outdated (doesn't allow for CSS3 or HTML5), I would like to find an alternative. I'm looking into the Java Chrome Embedded Framework, which should support all of the latest web technologies, seeing that it brings the Chrome browser to a Swing / AWT application. The attempt to implement JCEF is being developed in the corresponding `JCEF` branch on the repo.
 
-###Steps to take to make sure the development environment is ready for JCEF
+### Steps to take to make sure the development environment is ready for JCEF
 This development process is taking for granted a Windows environment. The final integration should contemplate compatibility with Linux (both x86 and x64) and MacOS (x64). For development purposes, seeing I mostly have access to Windows machines, I'm testing JCEF integration in a Windows environment (which is only x86 for OpenOffice).
 In the JCEF branch, the necessary `JAR`s for an x86 Windows build should already be included in the `Libraries' folder; make sure they are also referenced in the project's classpath (in Netbeans, right-click on **Libraries** -> **Properties** and make sure the JARs are in the Classpath). These are the necessary JARs:
 * gluegen-rt.jar
