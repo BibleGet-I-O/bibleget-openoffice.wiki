@@ -47,12 +47,12 @@ Since the HTMLEditorKit in Java Swing is quite outdated (doesn't allow for CSS3 
 ### Steps to take to make sure the development environment is ready for JCEF
 This development process is taking for granted a Windows environment. The final integration should contemplate compatibility with Linux (both x86 and x64) and MacOS (x64). For development purposes, seeing I mostly have access to Windows machines, I'm testing JCEF integration in a Windows environment (which is only x86 for OpenOffice).
 In the JCEF branch, the necessary `JAR`s for an x86 Windows build should already be included in the `Libraries` folder; make sure they are also referenced in the project's classpath (in Netbeans, right-click on **Libraries** -> **Properties** and make sure the JARs are in the Classpath). These are the necessary JARs:
-* gluegen-rt.jar
-* gluegen-rt-natives-windows-i586.jar
-* jcef.jar
-* jcef-tests.jar
-* jogl-all.jar
-* jogl-all-natives-windows-i586.jar
+* `gluegen-rt.jar`
+* `gluegen-rt-natives-windows-i586.jar`
+* `jcef.jar`
+* `jcef-tests.jar`
+* `jogl-all.jar`
+* `jogl-all-natives-windows-i586.jar`
 
 It is not however sufficient to include the JARs in the classpath, the native libraries also need to be included. To be honest I have not yet succeeded in referencing them using the `RUN -> VMOptions -> -Djava.library.path=path/to/JCEF/native/libraries` or trying to set `java.library.path` at runtime from within the code, I have only succeeded by including the path to the native libraries in my system path.
 The necessary build can be obtained from here: https://github.com/jcefbuild/jcefbuild/releases/download/v1.0.10-84.3.8%2Bgc8a556f%2Bchromium-84.0.4147.105/win32.zip . If you are referencing the JAR's included in the Libraries folder in the Classpath, please make sure you use this version of the jcefbuild, those JAR files come from exactly this **jcefbuild**.
