@@ -75,7 +75,7 @@ import org.cef.browser.CefBrowser;
     private final Component browserUI;
     private final CefSettings settings = new CefSettings ();
 ```
-*lines 148-152
+* lines 148-152
 ```java
         settings.windowless_rendering_enabled = OS.isLinux();
         cefApp = CefApp.getInstance(settings);
@@ -92,8 +92,3 @@ import org.cef.browser.CefBrowser;
 This test was created following examples found [here](https://medium.com/@daniel.bischoff/integrating-chromium-as-a-web-renderer-in-a-java-application-with-jcef-72f67a677db6) and [here](https://www.magpcss.org/ceforum/viewtopic.php?f=17&t=14713). There are a few similar examples around the web, along with the sample applications included in the jcefbuild (such as `jcef_win32_1-0-10-84\java-cef-build-bin\bin\tests\simple`).
 
 However, when I debug-run in OpenOffice, and I then open the Preferences window from the BibleGet menu, I get an empty JInternalFrame (it's on the right hand side of the window). Why is it empty? Why am I not seeing http://www.google.com like in the sample application?
-
-***
-
-**NOTE 9 October 2020**: 
-JCEF
