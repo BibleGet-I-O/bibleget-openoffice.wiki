@@ -39,6 +39,7 @@ Install a **Java Development Kit, 32 bit**. AOO on Windows is only 32 bit and wi
     * Install the extension in Apache Open Office
     * Create the OXT file
     * Publish the extension on the Apache OpenOffice website
+    
     For development purposes, the most useful context menu item will be *Debug the extension in Apache Open Office*. This will temporarily install the current build of the plugin in Open Office (it will replace any existing installation of the plugin, at least temporarily). Allow it to do so, accept the license agreement, and then once the installation is complete go ahead and close the extensions window. Open Office should open (or at least the initial suite interface, where you can choose to create a new document). You should now find the new BibleGet menu! And a floating toolbar with the same items as in the top level menu. And any debug information (such as `System.out.println` calls) will be output to the Netbeans console.
 
 ## Development on the JCEF branch
