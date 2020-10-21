@@ -25,6 +25,7 @@ Install a **Java Development Kit, 32 bit**. AOO on Windows is only 32 bit and wi
     * Click Finish (you don’t need to enter username or password)
     
     Once the Glassfish Server is setup, you should be able to find “JAVA DB” among the available libraries.
+    _(Actually I believe it should be enough to simply include `derby.jar`? in fact this is the jar file for embedded Derby databases...)_
 1. Fork your own copy of the Github url https://github.com/BibleGet-I-O/bibleget-openoffice.git  
 1. Clone your forked copy into Netbeans: **Team -> Clone** and under **Remote Repository -> Repository URL** paste your forked copy’s repo url, along with your Github user credentials.
 1. Once the project is finished synchronizing from the remote repository, you will have to make sure the necessary libraries are installed. Right click on the project and select **Properties -> Libraries** (or if there is a **Libraries** folder in the project you can right click there and select **Properties**, it should open **Project Properties -> Libraries** directly). Make sure that the **OpenOffice SDK** and the **JAVA DB DRIVER** libraries are present under Classpath, if not click on the ` + ` to the right of **Classpath** and select **Add library…** , you should find **OpenOffice 4.1.7** there as well as **JAVA DB DRIVER** (if you have already set up the Glassfish Server instance). Some libraries will need to be downloaded:
@@ -68,30 +69,29 @@ import org.cef.CefSettings;
 import org.cef.OS;
 import org.cef.browser.CefBrowser;
 ```
-* lines 115-119
+* lines 83-86
 ```java
     private final CefApp cefApp;
     private final CefClient client;
     private final CefBrowser browser;
     private final Component browserUI;
-    private final CefSettings settings = new CefSettings ();
 ```
-* lines 148-152
+* lines 453-459
 ```java
+        CefSettings settings = new CefSettings();
         settings.windowless_rendering_enabled = OS.isLinux();
         cefApp = CefApp.getInstance(settings);
         client = cefApp.createClient();
-        browser = client.createBrowser( "http://www.google.com", OS.isLinux(), false);
+        browser = client.createBrowser( DataUri.create("text/html",previewDocument), OS.isLinux(), false);
         browserUI = browser.getUIComponent();
 ```
-* and finally lines 200-201, after `initComponents()` (which handles the creation of all of the swing components in the design view with the relative creation codes)
+* and finally lines 462-463, after `initComponents()` (which handles the creation of all of the swing components in the design view with the relative creation codes)
 ```java
-        jInternalFrame1.setSize(800, 600);
-        jInternalFrame1.setVisible(true);
+        jInternalFrame1.setLayout(new BorderLayout());
+        jInternalFrame1.getContentPane().add(browserUI, BorderLayout.CENTER);
 ```
 
 *note: no need to `pack()` because it is done within `initComponents()`*
+*note: `setLayout(new BorderLayout())` is not required in the jcefbuild sample applications, apparently it is required when building with Netbeans according to the results of my testing. Without this, the component will not initialize correctly...*
 
 This test was created following examples found [here](https://medium.com/@daniel.bischoff/integrating-chromium-as-a-web-renderer-in-a-java-application-with-jcef-72f67a677db6) and [here](https://www.magpcss.org/ceforum/viewtopic.php?f=17&t=14713). There are a few similar examples around the web, along with the sample applications included in the jcefbuild (such as `jcef_win32_1-0-10-84\java-cef-build-bin\bin\tests\simple`).
-
-However, when I debug-run in OpenOffice, and I then open the Preferences window from the BibleGet menu, I get an empty JInternalFrame (it's on the right hand side of the window). Why is it empty? Why am I not seeing http://www.google.com like in the sample application?
