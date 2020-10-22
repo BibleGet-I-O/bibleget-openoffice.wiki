@@ -92,7 +92,7 @@ import org.cef.browser.CefBrowser;
         jInternalFrame1.getContentPane().add(browserUI, BorderLayout.CENTER);
 ```
 
-*note: no need to `pack()` because it is done within `initComponents()`*
-*note: `setLayout(new BorderLayout())` is not required in the jcefbuild sample applications, apparently it is required when building with Netbeans according to the results of my testing. Without this, the component will not initialize correctly...*
+* note: no need to `pack()` because it is done within `initComponents()`*
+* note: `setLayout(new BorderLayout())` is not required in the jcefbuild sample applications, apparently it is required when building with Netbeans according to the results of my testing. Without this, the component will not initialize correctly...*
 
 This test was created following examples found [here](https://medium.com/@daniel.bischoff/integrating-chromium-as-a-web-renderer-in-a-java-application-with-jcef-72f67a677db6) and [here](https://www.magpcss.org/ceforum/viewtopic.php?f=17&t=14713). There are a few similar examples around the web, along with the sample applications included in the jcefbuild (such as `jcef_win32_1-0-10-84\java-cef-build-bin\bin\tests\simple`).
