@@ -14,18 +14,19 @@ https://wiki.openoffice.org/wiki/OpenOffice_NetBeans_Integration#NetBeans_8.x_an
     
     Once the plugin is installed, you will find the settings under **Tools -> Options -> Misc -> AOO API Plugin** , where you will have to point **Installation of Apache OpenOffice** to the path of your Open Office installation (on Windows this is typically  `C:\Program Files (x86)\OpenOffice 4` ), and **Installation of Apache OpenOffice SDK** to the path of your AOO SDK installation (on Windows this is typically  `C:\Program Files (x86)\OpenOffice_4.1.6_SDK\sdk` ).
 1. Install a **Java Development Kit, 32 bit**. AOO on Windows is only 32 bit and will only support a 32bit JRE, so for all round compatibility the BibleGet plugin is built only with a 32bit JDK. This means that the highest possible version is **JDK 8**, because later versions are only 64bit. Also a version of at least JDK 8 is required for the other libraries that are needed. So please install **JDK 8 32 bit**.
-1. Install a Glassfish server instance in your Netbeans:
-    * Select **Tools -> Servers** (or Server Manager) to open the Servers dialog
-    * Click **Add Server**
-    * Under Server, select **GlassFish v5** (or Glassfish v3, or whatever version is available) and click **Next**
-    * Under **Platform Location**, browse to or enter the location of your GlassFish Server installation (default on Windows is
-  `C:\Users\yourusername\GlassFish_Server\glassfish` , I just left the default)
-    * Click **Next**
-    * Under **Domain**, use the drop-down list to select an existing domain, type in the path to the domain directly in the field, or type the name of a new domain to create (default on Windows was **domain1** for me, I just left the default)
-    * Click Finish (you don’t need to enter username or password)
+1. _Optional: Install a Glassfish server instance in your Netbeans:_
+    * _Select **Tools -> Servers** (or Server Manager) to open the Servers dialog_
+    * _Click **Add Server**_
+    * _Under Server, select **GlassFish v5** (or Glassfish v3, or whatever version is available) and click **Next**_
+    * _Under **Platform Location**, browse to or enter the location of your GlassFish Server installation (default on Windows is_
+  _`C:\Users\yourusername\GlassFish_Server\glassfish` , I just left the default)_
+    * _Click **Next**_
+    * _Under **Domain**, use the drop-down list to select an existing domain, type in the path to the domain directly in the field, or type the name of a new domain to create (default on Windows was **domain1** for me, I just left the default)_
+    * _Click Finish (you don’t need to enter username or password)_
     
-    Once the Glassfish Server is setup, you should be able to find “JAVA DB” among the available libraries.
-    _(Actually I believe it should be enough to simply include `derby.jar`? in fact this is the jar file for embedded Derby databases...)_
+    _Once the Glassfish Server is setup, you should be able to find “JAVA DB” among the available libraries._
+    _This can be useful if you want to be able to connect to the Derby database from the Netbeans interface (under `Services -> Servers` and `Services -> Databases`)._
+1. As for using the embedded database driver in the actual codebase, I don't believe a version any higher than 10.14.2.0 can be used with JRE 1.8, so the embedded driver found in the `derby.jar` from [Apache Derby 10.14.2.0 here](https://downloads.apache.org/db/derby/db-derby-10.14.2.0/db-derby-10.14.2.0-bin.zip) has been included already in the project libraries_
 1. Fork your own copy of the Github url https://github.com/BibleGet-I-O/bibleget-openoffice.git  
 1. Clone your forked copy into Netbeans: **Team -> Clone** and under **Remote Repository -> Repository URL** paste your forked copy’s repo url, along with your Github user credentials.
 1. Once the project is finished synchronizing from the remote repository, you will have to make sure the necessary libraries are installed. Right click on the project and select **Properties -> Libraries** (or if there is a **Libraries** folder in the project you can right click there and select **Properties**, it should open **Project Properties -> Libraries** directly). Make sure that the **OpenOffice SDK** and the **JAVA DB DRIVER** libraries are present under Classpath, if not click on the ` + ` to the right of **Classpath** and select **Add library…** , you should find **OpenOffice 4.1.7** there as well as **JAVA DB DRIVER** (if you have already set up the Glassfish Server instance). Some libraries will need to be downloaded:
