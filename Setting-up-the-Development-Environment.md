@@ -38,34 +38,35 @@ https://wiki.openoffice.org/wiki/OpenOffice_NetBeans_Integration#NetBeans_8.x_an
     * https://repo1.maven.org/maven2/commons-io/commons-io/2.8.0/commons-io-2.8.0.jar (used only for the MacOS build)
 
 Each OS-build branch of the project should have it's own versions of the following jar files, useful for the [JCEF component](https://github.com/jcefbuild/jcefbuild):
-    1#. Windows-32 development branch:
-      * gluegen-rt.jar
-      * gluegen-rt-natives-windows-i586.jar
-      * jcef.jar
-      * jcef-tests.jar
-      * jogl-all.jar
-      * jogl-all-natives-windows-i586.jar
-    1#. MacOS-64 development branch:
-      * gluegen-rt.jar
-      * gluegen-rt-natives-macosx-universal.jar
-      * jcef.jar
-      * jcef-tests.jar
-      * jogl-all.jar
-      * jogl-all-natives-macosx-universal.jar
-    1#. Linux-32 development branch
-      * gluegen-rt.jar
-      * gluegen-rt-natives-linux-i586.jar
-      * jcef.jar
-      * jcef-tests.jar
-      * jogl-all.jar
-      * jogl-all-natives-linux-i586.jar
-    1#. Linux-64 development branch
-      * gluegen-rt.jar
-      * gluegen-rt-natives-linux-amd64.jar
-      * jcef.jar
-      * jcef-tests.jar
-      * jogl-all.jar
-      * jogl-all-natives-linux-amd64.jar
+
+1. Windows-32 development branch:
+    * gluegen-rt.jar
+    * gluegen-rt-natives-windows-i586.jar
+    * jcef.jar
+    * jcef-tests.jar
+    * jogl-all.jar
+    * jogl-all-natives-windows-i586.jar
+1. MacOS-64 development branch:
+    * gluegen-rt.jar
+    * gluegen-rt-natives-macosx-universal.jar
+    * jcef.jar
+    * jcef-tests.jar
+    * jogl-all.jar
+    * jogl-all-natives-macosx-universal.jar
+1. Linux-32 development branch
+    * gluegen-rt.jar
+    * gluegen-rt-natives-linux-i586.jar
+    * jcef.jar
+    * jcef-tests.jar
+    * jogl-all.jar
+    * jogl-all-natives-linux-i586.jar
+1. Linux-64 development branch
+    * gluegen-rt.jar
+    * gluegen-rt-natives-linux-amd64.jar
+    * jcef.jar
+    * jcef-tests.jar
+    * jogl-all.jar
+    * jogl-all-natives-linux-amd64.jar
 
     It shouldn't be necessary to download any of the jars, seeing they are already in the "libraries" folder, however they probably do need to be added to the classpath in the IDE (same process as above: right click on the project and select **Properties -> Libraries** then click on the **+** to the right of Classpath and select **Add jars**, navigate to the project folder and into the libraries folder and select all of the libraries.) They should now show up under "libraries" in the project structure.
 
@@ -96,11 +97,12 @@ The JAR files included in the Libraries folder for each development branch come 
 
 Feedback is needed if the build process is successful on platforms other than Windows 32. If you have successful built the plugin and run it in OpenOffice without getting any exceptions and everything seems to be working nicely, please sign here under the build:
 
-* Windows 10 x86
+* Windows-32-dev
     -- John D'Orazio completed build and debug install successfully on November 11th 2020
 
-* Linux x86
+* Linux-32-dev
 
-* Linux x64
+* Linux-64-dev
 
-* MacOS x64
+* MacOS-64-dev
+
