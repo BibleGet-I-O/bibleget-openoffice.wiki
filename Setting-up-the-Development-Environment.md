@@ -30,6 +30,7 @@ https://wiki.openoffice.org/wiki/OpenOffice_NetBeans_Integration#NetBeans_8.x_an
     
     _Once the Glassfish Server is setup, you should be able to find “JAVA DB” among the available libraries._
     _This can be useful if you want to be able to connect to the Derby database from the Netbeans interface (under `Services -> Servers` and `Services -> Databases`)._
+
     _Beware however that I randomly ran into an issue where the Derby service would no longer start in my Netbeans, for no apparent reason. An alternative to installing Glassfish in Netbeans, is the [RazorSQL client](https://razorsql.com/) which can connect to a Derby database._
 1. As for using the embedded database driver in the actual codebase, I don't believe a version any higher than 10.14.2.0 can be used with JRE 1.8, so the embedded driver found in the `derby.jar` from [Apache Derby 10.14.2.0 here](https://downloads.apache.org/db/derby/db-derby-10.14.2.0/db-derby-10.14.2.0-bin.zip) has been included already in the project libraries. Please verify that it is in fact present.
 1. Fork your own copy of the Github repo: https://github.com/BibleGet-I-O/bibleget-openoffice.git
