@@ -103,11 +103,11 @@ In any case the necessary builds that are obtained automatically by the initiali
 
 The JAR files included in the Libraries folder for each development branch come from exactly this release of **jcefbuild**.
 
-During initialization, the plugin installs two things to one of the following user paths, if not already present:
+During initialization, the plugin installs two things to the following user paths:
 
-    * on Windows: `C:/Users/yourusername/AppData/Roaming/BibleGetOpenOfficePlugin/`
-    * on Linux: `/home/yourusername/.BibleGetOpenOfficePlugin/`
-    * on MacOS: `/Users/yourusername/Library/BibleGetOpenOfficePlugin/`
+* on Windows: `C:/Users/yourusername/AppData/Roaming/BibleGetOpenOfficePlugin/`
+* on Linux: `/home/yourusername/.BibleGetOpenOfficePlugin/`
+* on MacOS: `/Users/yourusername/Library/BibleGetOpenOfficePlugin/`
 
 1. a Derby database in the `BIBLEGET` folder, which persists user preferences
 1. the JCEF native libraries in the `JCEF` folder (on MacOS it should be the `jcef_app.app` folder). These are downloaded by the plugin from the same Github release URLs as shown above, unzipped in memory and saved to the temp folder, where the necessary files are then copied to the User folder as indicated above. The download only occurs if the necessary files are not present in either the User folder or the Temp folder; if they are present in the Temp folder but not the user folder, then they are simply copied from the Temp folder to the User folder. If not present in either folder then they are downloaded from the Github release URLs. For now the URLs are hardcoded, in future development the Github API will be used in the plugin to detect the URLs based on the desired release.
