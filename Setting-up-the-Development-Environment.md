@@ -4,15 +4,20 @@ The process is pretty much the same for LibreOffice, which simply uses it's own 
 
 1. Install **Apache Open Office** . As of the writing of this document, it is AOO 4.1.7. https://www.openoffice.org/download/index.html (click on Download Full Installation).
 1. Install the corresponding **AOO SDK** (the version number should be the same as the Open Office installation). From the same page as above click on the "Software Development Kit" link in the right sidebar: https://openoffice.apache.org/downloads.html 
-1. Install **Netbeans** (at the time of the plugin’s first release, this was Netbeans 8; at the time of writing this document it is Netbeans 12, and it seems to be compatible just the same)
-1. Install the **AOO plugin for Netbeans**. In Netbeans 8 / 8.1 the plugin can be found in **Tools -> Plugins -> Available plugins**. In Netbeans 12 it will need to be installed manually, please refer to this page:
+1. Install **Netbeans** (at the time of the plugin’s first release, this was Netbeans 8; at the time of writing this document it is Netbeans 12, and it seems to be compatible with the AOO plugin for Netbeans on Windows 10 ).
+    * _On Ubuntu 20.04 `sudo apt-get install netbeans` will default to Netbeans 10. Netbeans 10 work with JDK 8 and JDK 11, probably not JDK 12? Turns out the JCEF build for Linux x64 was built with JDK 11, so can't use JDK 8 for the x64 Linux build... However for JDK 11 we don't have a clear way of loading the native libraries for JCEF at runtime. An attempt is being made to make this work for JDK 12/13, however this will probably require a version of Netbeans >= 11, which needs to be [manually downloaded](https://archive.apache.org/dist/netbeans/netbeans/11.1/Apache-NetBeans-11.1-bin-linux-x64.sh) and installed by `chmod +x`ing the `sh` file and executing it... _
+1. Install the **AOO plugin for Netbeans**. In Netbeans 8 / 8.1 the plugin can be found in **Tools -> Plugins -> Available plugins**. In more recent versions such as Netbeans 12 it will need to be installed manually, please refer to this page:
 https://wiki.openoffice.org/wiki/OpenOffice_NetBeans_Integration#NetBeans_8.x_and_Apache_OpenOffice_4.1.x
     
     This page will forward to the download page: http://plugins.netbeans.org/plugin/57917/apache-openoffice-api-plugin
     
-    From here you can download the NBM file which you can then drag onto the running instance of Netbeans in order to install the plugin.
+    From here you can download the NBM file which you can then drag onto the running instance of Netbeans in order to install the plugin (at least in Windows 10 and Netbeans 12.1).
+    * In Linux you would go to `Tools -> Plugins -> Downloaded -> Add plugin` and browse to the location of the downloaded nbm file, then `Install plugin`. It is confirmed to work in Netbeans 10 on Ubuntu 20.04...
     
-    Once the plugin is installed, you will find the settings under **Tools -> Options -> Misc -> AOO API Plugin** , where you will have to point **Installation of Apache OpenOffice** to the path of your Open Office installation (on Windows this is typically  `C:\Program Files (x86)\OpenOffice 4` ), and **Installation of Apache OpenOffice SDK** to the path of your AOO SDK installation (on Windows this is typically  `C:\Program Files (x86)\OpenOffice_4.1.7_SDK\sdk` ).
+    Once the AOO plugin is installed, you will find the settings under **Tools -> Options -> Misc -> AOO API Plugin** , where you will have to point **Installation of Apache OpenOffice** to the path of your Open Office installation, and **Installation of Apache OpenOffice SDK** to the path of your AOO SDK installation:
+    * on Windows these are typically `C:\Program Files (x86)\OpenOffice 4` and `C:\Program Files (x86)\OpenOffice_4.1.7_SDK\sdk`
+    * on Linux these are typically `/opt/openoffice4/program/` and `/opt/openoffice4/sdk/`
+    * on MacOS these are typically ??? _(need confirmation)_
 1. Install a **Java Development Kit**
     * Apache OpenOffice on Windows is **_only 32 bit and will only support a 32bit JRE_**, so for the Windows build you must use a 32bit JDK. This means that the highest possible version for a Windows build is **JDK 8**, because versions more recent than 1.8 are only 64bit. A version of **_at least_** **JDK 8** is required by the libraries that are included. So please install **JDK 8 32 bit** for the Windows build. 
     * For MacOS a **64 bit JDK** will be required, since ever since Catalina, the OS is only 64 bit and all applications (OpenOffice and JCEF included) are 64 bit (at least in my understanding, I'm not a Mac user). In any case a JDK no greater than 1.8 is required because of the way the native JCEF libraries are pulled in by the code at runtime. Perhaps with future development this can be addressed and perfected, for now just use JDK 1.8.
