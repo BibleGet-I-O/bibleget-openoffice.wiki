@@ -116,7 +116,7 @@ Feedback is needed if the build process is successful on platforms other than Wi
 
 * Windows-32-dev
 
-    -- John D'Orazio completed build and debug install successfully on November 3rd 2020
+    -- John D'Orazio completed build and debug install successfully on November 2nd 2020
 
 * Linux-32-dev
 
