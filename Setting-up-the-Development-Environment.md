@@ -18,7 +18,7 @@ https://wiki.openoffice.org/wiki/OpenOffice_NetBeans_Integration#NetBeans_8.x_an
     * For MacOS a **64 bit JDK** will be required, since ever since Catalina, the OS is only 64 bit and all applications (OpenOffice and JCEF included) are 64 bit (at least in my understanding, I'm not a Mac user). In any case a JDK no greater than 1.8 is required because of the way the native JCEF libraries are pulled in by the code at runtime. Perhaps with future development this can be addressed and perfected, for now just use JDK 1.8.
     * For Linux builds, you can choose between a 32 bit JDK and a 64 bit JDK, as long as it matches the bitness of the OpenOffice installation. Even when using a 64bit JDK, for now a version no greater JDK 1.8 is required because of the same reason as explained above for MacOS.
 
-1. _Optional: Install a Glassfish server instance in your Netbeans:_
+1. _Optional: Install a Glassfish server instance in your Netbeans (useful for inspecting the Derby database):_
     * _Select **Tools -> Servers** (or Server Manager) to open the Servers dialog_
     * _Click **Add Server**_
     * _Under Server, select **GlassFish v5** (or Glassfish v3, or whatever version is available) and click **Next**_
@@ -30,6 +30,7 @@ https://wiki.openoffice.org/wiki/OpenOffice_NetBeans_Integration#NetBeans_8.x_an
     
     _Once the Glassfish Server is setup, you should be able to find “JAVA DB” among the available libraries._
     _This can be useful if you want to be able to connect to the Derby database from the Netbeans interface (under `Services -> Servers` and `Services -> Databases`)._
+    _Beware however that I randomly ran into an issue where the Derby service would no longer start in my Netbeans, for no apparent reason. An alternative to installing Glassfish in Netbeans, is the [RazorSQL client](https://razorsql.com/) which can connect to a Derby database._
 1. As for using the embedded database driver in the actual codebase, I don't believe a version any higher than 10.14.2.0 can be used with JRE 1.8, so the embedded driver found in the `derby.jar` from [Apache Derby 10.14.2.0 here](https://downloads.apache.org/db/derby/db-derby-10.14.2.0/db-derby-10.14.2.0-bin.zip) has been included already in the project libraries. Please verify that it is in fact present.
 1. Fork your own copy of the Github repo: https://github.com/BibleGet-I-O/bibleget-openoffice.git
 1. Clone your forked copy into Netbeans: **Team -> Clone** and under **Remote Repository -> Repository URL** paste your forked copy’s repo url, along with your Github user credentials.
@@ -103,6 +104,7 @@ In any case the necessary builds that are obtained automatically by the initiali
 The JAR files included in the Libraries folder for each development branch come from exactly this release of **jcefbuild**.
 
 During initialization, the plugin installs two things to one of the following user paths, if not already present:
+
     * on Windows: `C:/Users/yourusername/AppData/Roaming/BibleGetOpenOfficePlugin/`
     * on Linux: `/home/yourusername/.BibleGetOpenOfficePlugin/`
     * on MacOS: `/Users/yourusername/Library/BibleGetOpenOfficePlugin/`
