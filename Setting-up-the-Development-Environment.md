@@ -98,6 +98,7 @@ The JAR files included in the Libraries folder for each development branch come 
 Feedback is needed if the build process is successful on platforms other than Windows 32. If you have successful built the plugin and run it in OpenOffice without getting any exceptions and everything seems to be working nicely, please sign here under the build:
 
 * Windows-32-dev
+
     -- John D'Orazio completed build and debug install successfully on November 11th 2020
 
 * Linux-32-dev
