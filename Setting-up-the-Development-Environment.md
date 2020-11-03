@@ -82,7 +82,8 @@ Each OS-build branch of the project should have it's own versions of the followi
 
     It shouldn't be necessary to download any of the jars, seeing they are already in the "libraries" folder, however they probably do need to be added to the classpath in the IDE (same process as above: right click on the project and select **Properties -> Libraries** then click on the **+** to the right of Classpath and select **Add jars**, navigate to the project folder and into the libraries folder and select all of the libraries.) They should now show up under "libraries" in the project structure.
 
-1. Make sure the right JDK is used for the build process: right-click on the project and select properties -> libraries, make sure that `Java Platform` is pointing at JDK 1.8 of the correct bitness for the build.
+1. Make sure the right JDK is used for the build process: right-click on the project and select properties -> libraries, make sure that `Java Platform` is pointing at JDK 1.8 of the correct bitness for the build. 
+    * _On Linux, the JCEF x64 package was built with JDK 11 and won't work with JDK 1.8..._ _However JDK 11 seemingly doesn't allow for invalidating and revalidating the User path at runtime in order to load the native libraries?_ _Now testing code to make it work hopefully for JDK 12, however Netbeans 10 probably won't work with JDK 12 so a newer version of Netbeans >= 11 will need to be installed..._
 
 1. The Development environment should now be complete. Right clicking on the project, there should be some context menu items from the AOO extension for Netbeans (probably near the bottom of the list):
     * Debug the extension in Apache Open Office
