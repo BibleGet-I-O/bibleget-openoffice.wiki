@@ -89,10 +89,10 @@ Each OS-build branch of the project should have it's own versions of the followi
 Since the HTMLEditorKit in Java Swing is quite outdated (doesn't allow for CSS3 or HTML5), I found an alternative in the Java Chrome Embedded Framework, which should support all of the latest web technologies, seeing that it brings the Chrome browser to a Swing / AWT application. The first attempt to implement JCEF was started under a `JCEF` branch, which was pulled into the `master` and `development` branches on October 22nd 2020 seeing that development for the JCEF functionalities was successful. Now differentiated development branches are being created in order to test the build process for different platforms.
 
 ### Steps to take to make sure the development environment is ready for JCEF
-This development process is taking for granted a Windows environment. The final integration should contemplate compatibility with Linux (both x86 and x64) and MacOS (x64) other than for Windows (x86). For development purposes, seeing I mostly have access to Windows machines, I'm testing JCEF integration in a Windows environment (which is only x86 for OpenOffice).
+So far the development process has been tested in a Windows environment. The final integration should contemplate compatibility with Linux (both x86 and x64) and MacOS (x64) other than for Windows (x86).
 In each development branch, the necessary `JAR`s for the relative platform are included in the `Libraries` folder; make sure they are also referenced in the project's classpath (in Netbeans, right-click on **Libraries** -> **Properties** and make sure the JARs are in the Classpath). 
 
-It is not however sufficient to include the JARs in the classpath, the native libraries also need to be included. I believe I have succeeded in setting the `java.library.path` at runtime from within the code, at least for Java 1.8 on Windows, so the process should be automated at runtime now.
+It is not however sufficient to include the JARs in the classpath, the native libraries also need to be included. I believe I have succeeded in setting the `java.library.path` at runtime from within the code, at least for Java 1.8 on Windows, so the process should be automated at runtime now, it shouldn't be necessary to add the folder to your system path.
 
 In any case the necessary builds that are obtained automatically by the initialization code can be obtained from here:
 * https://github.com/jcefbuild/jcefbuild/releases/download/v1.0.10-84.3.8%2Bgc8a556f%2Bchromium-84.0.4147.105/win32.zip 
@@ -102,7 +102,15 @@ In any case the necessary builds that are obtained automatically by the initiali
 
 The JAR files included in the Libraries folder for each development branch come from exactly this release of **jcefbuild**.
 
-Feedback is needed if the build process is successful on platforms other than Windows 32. If you have successful built the plugin and run it in OpenOffice without getting any exceptions and everything seems to be working nicely, please sign here under the build:
+During initialization, the plugin installs two things to one of the following user paths, if not already present:
+    * on Windows: `C:/Users/yourusername/AppData/Roaming/BibleGetOpenOfficePlugin/`
+    * on Linux: `/home/yourusername/.BibleGetOpenOfficePlugin/`
+    * on MacOS: `/Users/yourusername/Library/BibleGetOpenOfficePlugin/`
+
+1. a Derby database in the `BIBLEGET` folder, which persists user preferences
+1. the JCEF native libraries in the `JCEF` folder (on MacOS it should be the `jcef_app.app` folder). These are downloaded by the plugin from the same Github release URLs as shown above, unzipped in memory and saved to the temp folder, where the necessary files are then copied to the User folder as indicated above. The download only occurs if the necessary files are not present in either the User folder or the Temp folder; if they are present in the Temp folder but not the user folder, then they are simply copied from the Temp folder to the User folder. If not present in either folder then they are downloaded from the Github release URLs. For now the URLs are hardcoded, in future development the Github API will be used in the plugin to detect the URLs based on the desired release.
+
+Feedback is needed if the build process is successful on platforms other than Windows. If you have successful built the plugin and run it in OpenOffice without getting any exceptions and everything seems to be working nicely, please sign here under the build:
 
 * Windows-32-dev
 
