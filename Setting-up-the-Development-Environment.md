@@ -16,7 +16,7 @@ https://wiki.openoffice.org/wiki/OpenOffice_NetBeans_Integration#NetBeans_8.x_an
     
     Once the AOO plugin is installed, you will find the settings under **Tools -> Options -> Misc -> AOO API Plugin** , where you will have to point **Installation of Apache OpenOffice** to the path of your Open Office installation, and **Installation of Apache OpenOffice SDK** to the path of your AOO SDK installation:
     * on Windows these are typically `C:\Program Files (x86)\OpenOffice 4` and `C:\Program Files (x86)\OpenOffice_4.1.7_SDK\sdk`
-    * on Linux these are typically `/opt/openoffice4/program/` (or would it be `/opt/openoffice4/`?) and `/opt/openoffice4/sdk/`
+    * on Linux these are typically `/opt/openoffice4/` and `/opt/openoffice4/sdk/`
     * on MacOS these are typically ??? _(need confirmation)_
 1. Install a **Java Development Kit**
     * Apache OpenOffice on Windows is **_only 32 bit and will only support a 32bit JRE_**, so for the Windows build you must use a 32bit JDK. This means that the highest possible version for a Windows build is **JDK 8**, because versions more recent than 1.8 are only 64bit. A version of **_at least_** **JDK 8** is required by the libraries that are included. So please install **JDK 8 32 bit** for the Windows build. 
