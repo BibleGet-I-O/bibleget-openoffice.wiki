@@ -136,7 +136,7 @@ Feedback is needed if the build process is successful on platforms other than Wi
 
 * Linux-64-dev
 
-    -- John D'Orazio completed build and Debug->Install in Apache OpenOffice 4.1.7 successfully on November 8th 2020 _(except for some gpu errors which may be due to the WSL2 Ubuntu environment)_
+    -- John D'Orazio completed build and Debug->Install in Apache OpenOffice 4.1.7 successfully on November 8th 2020, in Ubuntu 20.04 _(except for some gpu errors which may be due to the WSL2 Ubuntu environment)_
 
 * MacOS-64-dev
 
