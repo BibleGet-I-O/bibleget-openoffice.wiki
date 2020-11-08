@@ -2,10 +2,22 @@ Welcome to the bibleget-openoffice wiki! Here developers can see how to setup th
 
 The process is pretty much the same for LibreOffice, which simply uses it's own SDK. So far the x86 build for Windows is working, as builds are tested and debugged on other platforms more information can be added to this wiki.
 
-1. Install **Apache Open Office** . As of the writing of this document, it is AOO 4.1.7. https://www.openoffice.org/download/index.html (click on Download Full Installation).
-1. Install the corresponding **AOO SDK** (the version number should be the same as the Open Office installation). From the same page as above click on the "Software Development Kit" link in the right sidebar: https://openoffice.apache.org/downloads.html 
-1. Install **Netbeans** (at the time of the plugin’s first release, this was Netbeans 8; at the time of writing this document it is Netbeans 12, and it seems to be compatible with the AOO plugin for Netbeans on Windows 10 ).
-    * _On Ubuntu 20.04 `sudo apt-get install netbeans` will default to Netbeans 10._ _Netbeans 10 works with JDK 8 and JDK 11, but probably not JDK 12?_ _Turns out the JCEF build for Linux x64 was built with JDK 11, so can't use JDK 8 for the x64 Linux build..._ _Netbeans 10 should be compatible with JDK 11, if you want to be certain and install Netbeans 11 this needs to be done manually:
+1. Install **Apache Open Office** and the corresponding **AOO SDK**. As of the writing of this document, these are 4.1.7. You can download the installer here: https://www.openoffice.org/download/index.html (choose your Operating System and click on Download Full Installation; for simplicity in the development environment I suggest choosing the English version, language packs can be added after). From the same page click on the "Software Development Kit" link in the right sidebar (which links here: https://openoffice.apache.org/downloads.html ) and download the SDK with the same version number as the OpenOffice you downloaded.
+    * If installing in Ubuntu, if you have downloaded the two `tar.gz` files to say your `/tmp` folder, you can install like this:
+      ```bash
+      cd /tmp
+      tar -xvzf Apache_OpenOffice_4.1.7_Linux_x86-64_install-deb_en-US.tar.gz
+      tar -xvzf Apache_OpenOffice-SDK_4.1.7_Linux_x86-64_install-deb_en-US.tar.gz
+      cd en-US/DEBS
+      sudo dpkg -i *.deb
+      cd desktop-integration
+      sudo dpkg -i *.deb
+      ```
+      By default, this will install/update Apache OpenOffice in your /opt directory (`/opt/openoffice4/`).
+1. Make sure you have a JDK installed. If intending to build on Windows, install **JDK 8 (1.8) x86** (can't use x64 for OpenOffice on Windows). If intending to install on Linux or MacOS install **JDK 11** (which is x64 by default).
+1. Install **Netbeans**. Which version should you install? The AOO plugin for Netbeans is in the Netbeans plugins repository in Netbeans 8 / 8.1. For more recent versions such as 11 or 12 the AOO plugin seems to work just the same. It is confirmed to work in Netbeans 12.1 on Windows 10, and in Netbeans 11 on Ubuntu 20.04 (I need further confirmation for Netbeans 12 on Ubuntu).
+    * On Windows go to this page: https://netbeans.apache.org/download/nb121/nb121.html and click on the corresponding download link for Windows.
+    * On Ubuntu 20.04 `sudo apt-get install netbeans` will default to Netbeans 10. Netbeans 10 works with JDK 8 and JDK 11, but probably not JDK 12. The JCEF build for Linux x64 was built with **JDK 11**, which means you will need Netbeans >= 10. If you want to be on the safe side I would suggest installing Netbeans 11 manually:
       ```cd /tmp
       wget https://archive.apache.org/dist/netbeans/netbeans/11.3/Apache-NetBeans-11.3-bin-linux-x64.sh
       chmod +x Apache-NetBeans-11.3-bin-linux-x64.sh
