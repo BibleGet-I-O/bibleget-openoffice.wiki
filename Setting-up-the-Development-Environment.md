@@ -134,6 +134,11 @@ Each OS-build branch of the project should have it's own versions of the followi
     ```
     If using nano to edit your bash profile, save with `CTRL+o` and exit with `CTRL+x`.
     You will probably have to logout and back in for these environment variables to be picked up.
+    There are also two libraries needed by JCEF, which OpenOffice also uses. This means that the libraries used by OpenOffice will be loaded and used first. JCEF requires `libnss3.so` and `libnssutil3.so` of at least version **3.22**, however up until OpenOffice 4.1.7 these libraries are at version **3.14**. In version 4.1.8 OpenOffice will update these libraries to version **3.29**, so we'll be good to go for OpenOffice 4.1.8 (which is actually about to come out). So for OpenOffice 4.1.7 we actually have to overwrite these libraries:
+    ```bash
+    sudo cp /usr/lib/x86_64-linux-gnu/libnss3.so /opt/openoffice4/program/libnss3.so
+    sudo cp /usr/lib/x86_64-linux-gnu/libnssutil3.so /opt/openoffice4/program/libnssutil3.so
+    ```
 
 1. The Development environment should now be complete. Right clicking on the project, there should be some context menu items from the AOO extension for Netbeans (probably near the bottom of the list):
     * Debug the extension in Apache Open Office
