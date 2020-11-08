@@ -20,13 +20,22 @@ The process is pretty much the same for LibreOffice, which simply uses it's own 
 1. Install **Netbeans**. Which version should you install? The AOO plugin for Netbeans is in the Netbeans plugins repository in Netbeans 8 / 8.1. For more recent versions such as 11 or 12 the AOO plugin seems to work just the same. It is confirmed to work in Netbeans 12.1 on Windows 10, and in Netbeans 11 on Ubuntu 20.04 (I need further confirmation for Netbeans 12 on Ubuntu).
     * On Windows go to this page: https://netbeans.apache.org/download/nb121/nb121.html and click on the corresponding download link for Windows.
     * On Ubuntu 20.04 `sudo apt-get install netbeans` will default to Netbeans 10. Netbeans 10 works with JDK 8 and JDK 11, but probably not JDK 12. The JCEF build for Linux x64 was built with **JDK 11**, which means you will need Netbeans >= 10. If you want to be on the safe side I would suggest installing Netbeans 11 manually:
-      ```cd /tmp
+      ```bash
+      cd /tmp
       wget https://archive.apache.org/dist/netbeans/netbeans/11.3/Apache-NetBeans-11.3-bin-linux-x64.sh
       chmod +x Apache-NetBeans-11.3-bin-linux-x64.sh
       ./Apache-NetBeans-11.3-bin-linux-x64.sh
       ```
       During installation it will ask for the Java environment to use for Netbeans, make sure you specify the path to the JDK 11 on your system (such as `/usr/lib/jvm/java-11-openjdk-amd64`).
-      Netbeans will be installed to your user folder. If you want to launch netbeans by simply typing "netbeans" from anywhere you also need to create a symlink: `sudo ln -s /home/yourusername/netbeans-11.3/netbeans/bin/netbeans /usr/local/bin/netbeans`. Then you can launch netbeans with `netbeans &` (adding the `&` runs the process in the background so you can still use the terminal while netbeans is running).
+      Netbeans will be installed to your user folder. If you want to launch netbeans by simply typing "netbeans" from anywhere you also need to create a symlink: 
+      ```bash
+      sudo ln -s /home/yourusername/netbeans-11.3/netbeans/bin/netbeans /usr/local/bin/netbeans`
+      ```
+      Then you can launch netbeans with: 
+      ```bash
+      netbeans &
+      ```
+      _(adding the `&` runs the process in the background so you can still use the terminal while netbeans is running)_
 1. Install the **AOO plugin for Netbeans**. In Netbeans 8 / 8.1 the plugin can be found in **Tools -> Plugins -> Available plugins**. In more recent versions such as Netbeans 11/12 it will need to be installed manually, please refer to this page:
 https://wiki.openoffice.org/wiki/OpenOffice_NetBeans_Integration#NetBeans_8.x_and_Apache_OpenOffice_4.1.x
     
