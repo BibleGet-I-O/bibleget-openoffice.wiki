@@ -11,6 +11,7 @@ The process is pretty much the same for LibreOffice, which simply uses it's own 
       chmod +x Apache-NetBeans-11.1-bin-linux-x64.sh
       ./Apache-NetBeans-11.1-bin-linux-x64.sh
       ```
+      During installation it will ask for the Java environment to use for Netbeans, make sure you specify the path to the JDK 11 on your system (such as `/usr/lib/jvm/java-11-openjdk-amd64`)
 1. Install the **AOO plugin for Netbeans**. In Netbeans 8 / 8.1 the plugin can be found in **Tools -> Plugins -> Available plugins**. In more recent versions such as Netbeans 11/12 it will need to be installed manually, please refer to this page:
 https://wiki.openoffice.org/wiki/OpenOffice_NetBeans_Integration#NetBeans_8.x_and_Apache_OpenOffice_4.1.x
     
