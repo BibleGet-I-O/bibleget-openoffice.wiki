@@ -7,11 +7,13 @@ The process is pretty much the same for LibreOffice, which simply uses it's own 
 1. Install **Netbeans** (at the time of the plugin’s first release, this was Netbeans 8; at the time of writing this document it is Netbeans 12, and it seems to be compatible with the AOO plugin for Netbeans on Windows 10 ).
     * _On Ubuntu 20.04 `sudo apt-get install netbeans` will default to Netbeans 10._ _Netbeans 10 works with JDK 8 and JDK 11, but probably not JDK 12?_ _Turns out the JCEF build for Linux x64 was built with JDK 11, so can't use JDK 8 for the x64 Linux build..._ _However for JDK 11 we don't have a clear way of loading the native libraries for JCEF at runtime._ _An attempt is being made to make this work for JDK 12/13, however this will probably require a version of Netbeans >= 11, which needs to be manually downloaded and installed:
       ```cd /tmp
-      wget https://archive.apache.org/dist/netbeans/netbeans/11.1/Apache-NetBeans-11.1-bin-linux-x64.sh
-      chmod +x Apache-NetBeans-11.1-bin-linux-x64.sh
-      ./Apache-NetBeans-11.1-bin-linux-x64.sh
+      wget https://archive.apache.org/dist/netbeans/netbeans/11.3/Apache-NetBeans-11.3-bin-linux-x64.sh
+      chmod +x Apache-NetBeans-11.3-bin-linux-x64.sh
+      ./Apache-NetBeans-11.3-bin-linux-x64.sh
       ```
-      During installation it will ask for the Java environment to use for Netbeans, make sure you specify the path to the JDK 11 on your system (such as `/usr/lib/jvm/java-11-openjdk-amd64`)
+      During installation it will ask for the Java environment to use for Netbeans, make sure you specify the path to the JDK 11 on your system (such as `/usr/lib/jvm/java-11-openjdk-amd64`).
+      Netbeans will be installed to your user folder. If you want to launch netbeans by simply typing "netbeans" from anywhere you also need to create a symlink: `sudo ln -s /home/johnrdorazio/netbeans-11.1/netbeans/bin/netbeans /usr/local/bin/ne
+tbeans`. Then you can launch netbeans with `netbeans &` (adding the `&` runs the process in the background so you can still use the terminal while netbeans is running).
 1. Install the **AOO plugin for Netbeans**. In Netbeans 8 / 8.1 the plugin can be found in **Tools -> Plugins -> Available plugins**. In more recent versions such as Netbeans 11/12 it will need to be installed manually, please refer to this page:
 https://wiki.openoffice.org/wiki/OpenOffice_NetBeans_Integration#NetBeans_8.x_and_Apache_OpenOffice_4.1.x
     
