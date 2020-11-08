@@ -12,8 +12,7 @@ The process is pretty much the same for LibreOffice, which simply uses it's own 
       ./Apache-NetBeans-11.3-bin-linux-x64.sh
       ```
       During installation it will ask for the Java environment to use for Netbeans, make sure you specify the path to the JDK 11 on your system (such as `/usr/lib/jvm/java-11-openjdk-amd64`).
-      Netbeans will be installed to your user folder. If you want to launch netbeans by simply typing "netbeans" from anywhere you also need to create a symlink: `sudo ln -s /home/johnrdorazio/netbeans-11.1/netbeans/bin/netbeans /usr/local/bin/ne
-tbeans`. Then you can launch netbeans with `netbeans &` (adding the `&` runs the process in the background so you can still use the terminal while netbeans is running).
+      Netbeans will be installed to your user folder. If you want to launch netbeans by simply typing "netbeans" from anywhere you also need to create a symlink: `sudo ln -s /home/yourusername/netbeans-11.3/netbeans/bin/netbeans /usr/local/bin/netbeans`. Then you can launch netbeans with `netbeans &` (adding the `&` runs the process in the background so you can still use the terminal while netbeans is running).
 1. Install the **AOO plugin for Netbeans**. In Netbeans 8 / 8.1 the plugin can be found in **Tools -> Plugins -> Available plugins**. In more recent versions such as Netbeans 11/12 it will need to be installed manually, please refer to this page:
 https://wiki.openoffice.org/wiki/OpenOffice_NetBeans_Integration#NetBeans_8.x_and_Apache_OpenOffice_4.1.x
     
