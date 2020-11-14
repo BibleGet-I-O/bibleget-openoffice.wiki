@@ -186,7 +186,9 @@ Feedback is needed if the build process is successful on platforms other than Wi
 
 * Linux-64-dev
 
-    -- John D'Orazio completed build and Debug->Install in Apache OpenOffice 4.1.7 successfully on November 8th 2020, in Ubuntu 20.04 _(except for some gpu errors which may be due to the WSL2 Ubuntu environment)_, however the process involved installation of system packages and setting of environment variables, plus overwriting nss libraries in the OpenOffice folder with more recent versions (this should not be required from OpenOffice 4.1.8 onwards, so the plugin should probably be only built against OpenOffice 4.1.8 so we don't have to fiddle around with the OpenOffice installation).
+    -- John D'Orazio successfully completed build and Debug->Install in Apache OpenOffice 4.1.7 on November 8th 2020, in Ubuntu 20.04 _(except for some gpu errors which may be due to the WSL2 Ubuntu environment)_, however the process involved installation of system packages and setting of environment variables, plus overwriting nss libraries in the OpenOffice folder with more recent versions (this should not be required from OpenOffice 4.1.8 onwards, so the plugin should probably be only built against OpenOffice 4.1.8 so we don't have to fiddle around with the OpenOffice installation).
+
+    -- John D'Orazio successfully completed a semi-automated build and Debug->Install in Apache OpenOffice 4.1.7 on November 14th 2020, in Ubuntu 18.04. The installation of system packages and setting of environment variables was done at runtime, through an experimental setup interface.
 
 * MacOS-64-dev
 
