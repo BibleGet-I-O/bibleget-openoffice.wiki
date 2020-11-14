@@ -14,6 +14,7 @@ The process is pretty much the same for LibreOffice, which simply uses it's own 
       sudo dpkg -i *.deb
       ```
       _(Substitute 4.1.7 with 4.1.8 if you are building on Linux.)_
+      
       By default, this will install/update Apache OpenOffice in your /opt directory (`/opt/openoffice4/`).
 1. Make sure you have the right JDK installed:
     * if intending to build on **Windows**, install **JDK 8 (1.8) x86** (can't use x64, OpenOffice is only x86 on Windows). Can obtain from here: https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html. Select the 'Windows x86' link (download requires creating a free account).
