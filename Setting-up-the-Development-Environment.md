@@ -2,7 +2,7 @@ Welcome to the bibleget-openoffice wiki! Here developers can see how to setup th
 
 The process is pretty much the same for LibreOffice, which simply uses it's own SDK. So far the x86 build for Windows is working, as builds are tested and debugged on other platforms more information can be added to this wiki.
 
-1. Install **Apache Open Office** and the corresponding **AOO SDK**. As of the writing of this document, these are 4.1.7. You can download the installer here: https://www.openoffice.org/download/index.html (choose your Operating System and click on Download Full Installation; for simplicity in the development environment I suggest choosing the English version, language packs can be added after). From the same page click on the "Software Development Kit" link in the right sidebar (which links here: https://openoffice.apache.org/downloads.html ) and download the SDK with the same version number as the OpenOffice you downloaded.
+1. Install **Apache Open Office** and the corresponding **AOO SDK**. As of the writing of this document, these are 4.1.7. In the meantime version 4.1.8 has been released and is required for the Linux build. You can download the installer here: https://www.openoffice.org/download/index.html (choose your Operating System and click on Download Full Installation; for simplicity in the development environment I suggest choosing the English version, language packs can be added after). From the same page click on the "Software Development Kit" link in the right sidebar (which links here: https://openoffice.apache.org/downloads.html ) and download the SDK with the same version number as the OpenOffice you downloaded.
     * If installing in Ubuntu, if you have downloaded the two `tar.gz` files to say your `/tmp` folder, you can install like this:
       ```bash
       cd /tmp
@@ -13,6 +13,7 @@ The process is pretty much the same for LibreOffice, which simply uses it's own 
       cd desktop-integration
       sudo dpkg -i *.deb
       ```
+      _(Substitute 4.1.7 with 4.1.8 if you are building on Linux.)_
       By default, this will install/update Apache OpenOffice in your /opt directory (`/opt/openoffice4/`).
 1. Make sure you have the right JDK installed:
     * if intending to build on **Windows**, install **JDK 8 (1.8) x86** (can't use x64, OpenOffice is only x86 on Windows). Can obtain from here: https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html. Select the 'Windows x86' link (download requires creating a free account).
