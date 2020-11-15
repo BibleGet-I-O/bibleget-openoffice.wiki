@@ -58,19 +58,21 @@ https://wiki.openoffice.org/wiki/OpenOffice_NetBeans_Integration#NetBeans_8.x_an
 1. Install the `git` plugin for Netbeans (if not available already in `Teams -> Git`, should be included by default from Netbeans 11): `Tools -> Plugins -> Available plugins -> git`. It might help to order the plugins alphabetically to find it better. If the list is empty, go to `Tools -> Plugins -> Settings` and make sure `Netbeans plugins portal` is checked, then go back to `Tools -> Plugins -> Available plugins` and click on `Check for newest`, the list should populate with a number of results.
 
 1. _Optional: Install a Glassfish server instance in your Netbeans (useful for inspecting the Derby database):_
+    * _Note that Glassfish v5 is only compatible with JDK 8, so you will need JDK 8 installed in order to use the Glassfish server_
     * _Select **Tools -> Servers** (or Server Manager) to open the Servers dialog_
     * _Click **Add Server**_
-    * _Under Server, select **GlassFish v5** (or Glassfish v3, or whatever version is available) and click **Next**_
+    * _Under Server, select **GlassFish v5** and click **Next**_
     * _Under **Platform Location**, browse to or enter the location of your GlassFish Server installation (default on Windows is_
-  _`C:\Users\yourusername\GlassFish_Server\glassfish` , I just left the default)_
+  _`C:\Users\yourusername\GlassFish_Server\glassfish` , default on Linux is `~/GlassFish_Server/glassfish`, I just left the default)_
     * _Click **Next**_
     * _Under **Domain**, use the drop-down list to select an existing domain, type in the path to the domain directly in the field, or type the name of a new domain to create (default on Windows was **domain1** for me, I just left the default)_
     * _Click Finish (you don’t need to enter username or password)_
     
     _Once the Glassfish Server is setup, you should be able to find “JAVA DB” among the available libraries._
     _This can be useful if you want to be able to connect to the Derby database from the Netbeans interface (under `Services -> Servers` and `Services -> Databases`)._
+    _If you right-click on "JAVA DB" and select properties, set `Java DB installtion` to the path for `javadb` within your GlassFish installation folder, (on Linux for example it would be `~/GlassFish_Server/javadb`) and set `Database location` to `~/.BibleGetOpenOfficePlugin/`. (Note that you would need to use the absolute path in your home folder, you will not be able to use the `~` shortcut.)_
 
-    _Beware however that I randomly ran into an issue where the Derby service would no longer start in my Netbeans, for no apparent reason. An alternative to installing Glassfish in Netbeans, is the [RazorSQL client](https://razorsql.com/) which can connect to a Derby database._
+    _Beware however that I randomly ran into an issue where the Derby service would no longer start in my Netbeans, for no apparent reason. (Actually this could be because I didn't have JDK 8 installed while testing the Linux build!) An alternative to installing Glassfish in Netbeans, is the [RazorSQL client](https://razorsql.com/) which can connect to a Derby database._
 1. As for using the embedded database driver in the actual codebase, I don't believe a version any higher than 10.14.2.0 can be used with JRE 1.8, so the embedded driver found in the `derby.jar` from [Apache Derby 10.14.2.0 here](https://downloads.apache.org/db/derby/db-derby-10.14.2.0/db-derby-10.14.2.0-bin.zip) has been included already in the project libraries. Please verify that it is in fact present once you've forked and cloned the project repository in the next few steps.
 1. Fork your own copy of the Github repo: https://github.com/BibleGet-I-O/bibleget-openoffice.git
 1. Clone your forked copy into Netbeans: **Team -> Clone** and under **Remote Repository -> Repository URL** paste your forked copy’s repo url, along with your Github user credentials.
