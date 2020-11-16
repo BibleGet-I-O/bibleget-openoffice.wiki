@@ -16,9 +16,12 @@ The process is pretty much the same for LibreOffice, which simply uses it's own 
       _(Substitute 4.1.7 with 4.1.8 if you are building on Linux.)_
       
       By default, this will install/update Apache OpenOffice in your /opt directory (`/opt/openoffice4/`).
-1. Make sure you have the right JDK installed:
-    * if intending to build on **Windows**, install **JDK 8 (1.8) x86** (can't use x64, OpenOffice is only x86 on Windows). Can obtain from here: https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html. Select the 'Windows x86' link (download requires creating a free account).
-    * if intending to build on **Linux** or **MacOS** install **JDK 11** (which is x64 by default). Either **Oracle JDK** or **OpenJDK** should work. On Ubuntu 18.04 or 20.04: `sudo apt-get install openjdk-11-jdk`. Previous versions of Ubuntu will probably install OpenJDK 10 with this command, so I would recommend working from Ubuntu 18 or 20, otherwise you will have to download the JDK 11 tar.gz and install manually. Downloading Oracle JDKs will require creating a free account on the Oracle website.
+
+1. Install the right Java Development Kit for the build :
+    * if intending to build on **Windows**, install **JDK 8 (1.8) x86** (can't use x64, OpenOffice is only x86 on Windows, and can't use anything later than JDK 1.8 because 1.8 is the last x86 JDK). A version of **_at least_** **JDK 8** is required by the libraries that are included in the project. So please install **JDK 8 32 bit** for the Windows build. Can obtain from here: https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html. Select the 'Windows x86' link (download requires creating a free account).
+    * if intending to build on **Linux** or **MacOS** install **JDK 11** (which is x64 by default). Either **Oracle JDK** or **OpenJDK** should work. On Ubuntu 18.04 or 20.04: `sudo apt-get install openjdk-11-jdk`. Previous versions of Ubuntu will probably install OpenJDK 10 with this command, so I would recommend working from Ubuntu 18 or 20, otherwise you will have to download the JDK 11 tar.gz and install manually. Downloading Oracle JDKs will require creating a free account on the Oracle website. (Netbeans 11 on Linux x64 will not install with JDK 14 set as the default!)
+    * For MacOS a **64 bit JDK** will be required, since ever since Catalina, the OS is only 64 bit and all applications (OpenOffice and JCEF included) are 64 bit (at least in my understanding, I'm not a Mac user).
+
 1. Install **Netbeans**. Which version should you install? The AOO plugin for Netbeans is in the Netbeans plugins repository in Netbeans 8 / 8.1. For more recent versions such as 11 or 12 the AOO plugin seems to work just the same. It is confirmed to work in Netbeans 12.1 on Windows 10, and in Netbeans 11 on Ubuntu 20.04 (I need further confirmation for Netbeans 12 on Ubuntu).
     * On Windows go to this page: https://netbeans.apache.org/download/nb121/nb121.html and click on the corresponding download link for Windows.
     * On Ubuntu 20.04 `sudo apt-get install netbeans` will default to Netbeans 10. Netbeans 10 works with JDK 8 and JDK 11, but probably not JDK 12. The JCEF build for Linux x64 was built with **JDK 11**, which means you will need Netbeans >= 10. If you want to be on the safe side I would suggest installing Netbeans 11 manually:
@@ -38,6 +41,7 @@ The process is pretty much the same for LibreOffice, which simply uses it's own 
       netbeans &
       ```
       _(adding the `&` runs the process in the background so you can still use the terminal while netbeans is running)_
+
 1. Install the **AOO plugin for Netbeans**. In Netbeans 8 / 8.1 the plugin can be found in **Tools -> Plugins -> Available plugins**. In more recent versions such as Netbeans 11/12 it will need to be installed manually, please refer to this page:
 https://wiki.openoffice.org/wiki/OpenOffice_NetBeans_Integration#NetBeans_8.x_and_Apache_OpenOffice_4.1.x
     
@@ -50,10 +54,6 @@ https://wiki.openoffice.org/wiki/OpenOffice_NetBeans_Integration#NetBeans_8.x_an
     * on Windows these are typically `C:\Program Files (x86)\OpenOffice 4` and `C:\Program Files (x86)\OpenOffice_4.1.7_SDK\sdk`
     * on Linux these are typically `/opt/openoffice4/` and `/opt/openoffice4/sdk/`
     * on MacOS these are typically ??? _(need confirmation)_
-1. Install a **Java Development Kit**
-    * Apache OpenOffice on Windows is **_only 32 bit and will only support a 32bit JRE_**, so for the Windows build you must use a 32bit JDK. This means that the highest possible version for a Windows build is **JDK 8**, because versions more recent than 1.8 are only 64bit. A version of **_at least_** **JDK 8** is required by the libraries that are included. So please install **JDK 8 32 bit** for the Windows build. 
-    * For MacOS a **64 bit JDK** will be required, since ever since Catalina, the OS is only 64 bit and all applications (OpenOffice and JCEF included) are 64 bit (at least in my understanding, I'm not a Mac user). In any case a JDK no greater than 1.8 is required because of the way the native JCEF libraries are pulled in by the code at runtime. Perhaps with future development this can be addressed and perfected, for now just use JDK 1.8.
-    * For Linux builds, you can choose between a 32 bit JDK and a 64 bit JDK, as long as it matches the bitness of the OpenOffice installation. Even when using a 64bit JDK, for now a version no greater JDK 1.8 is required because of the same reason as explained above for MacOS.
 
 1. Install the `git` plugin for Netbeans (if not available already in `Teams -> Git`, should be included by default from Netbeans 11): `Tools -> Plugins -> Available plugins -> git`. It might help to order the plugins alphabetically to find it better. If the list is empty, go to `Tools -> Plugins -> Settings` and make sure `Netbeans plugins portal` is checked, then go back to `Tools -> Plugins -> Available plugins` and click on `Check for newest`, the list should populate with a number of results.
 
