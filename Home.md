@@ -1,1 +1,13 @@
 Welcome to the bibleget-openoffice wiki!
+
+This will guide you through the process of setting up your development environment.
+
+One thing to keep in mind is that this is not a simple standalone java project. It is a plugin for OpenOffice, so the build depends on the OpenOffice environment. Therefore there are a few steps to take in order to setup the build environment and succeed in building and running the plugin.
+
+For first timers or those who do not yet have much experience in building Java projects, the process might seem slightly complex, but once you have been through the process you will not only succeed in building this project, but may have learned a bit about building Java projects and a bit about the OpenOffice / LibreOffice environment.
+
+For those who do have experience in building Java projects, you may find a few ways to contribute to the ongoing development of the plugin. Help is wanted! You may open issues in the issue tracker, or try to contribute to an open issue.
+
+To setup your environment please follow the steps in this guide:
+
+
