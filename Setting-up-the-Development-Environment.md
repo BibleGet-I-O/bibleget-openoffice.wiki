@@ -55,7 +55,7 @@ https://wiki.openoffice.org/wiki/OpenOffice_NetBeans_Integration#NetBeans_8.x_an
     * on Linux these are typically `/opt/openoffice4/` and `/opt/openoffice4/sdk/`
     * on MacOS these are typically ??? _(need confirmation)_
 
-1. Install the `git` plugin for Netbeans (if not available already in `Teams -> Git`, should be included by default from Netbeans 11): `Tools -> Plugins -> Available plugins -> git`. It might help to order the plugins alphabetically to find it better. If the list is empty, go to `Tools -> Plugins -> Settings` and make sure `Netbeans plugins portal` is checked, then go back to `Tools -> Plugins -> Available plugins` and click on `Check for newest`, the list should populate with a number of results.
+1. If using a version of Netbeans < 11, you will need to install the `git` plugin for Netbeans (ever since Netbeans 11 this is default functionality and no plugin is needed, as can be seen in `Teams -> Git`). If you need to install the plugin you can find it here: `Tools -> Plugins -> Available plugins -> git`. It might help to order the plugins alphabetically to find it better. If the list is empty, go to `Tools -> Plugins -> Settings` and make sure `Netbeans plugins portal` is checked, then go back to `Tools -> Plugins -> Available plugins` and click on `Check for newest`, the list should populate with a number of results.
 
 1. _Optional: Install a Glassfish server instance in your Netbeans (useful for inspecting the Derby database):_
     * _Note that Glassfish v5 is only compatible with JDK 8, so you will need JDK 8 installed in order to use the Glassfish server_
