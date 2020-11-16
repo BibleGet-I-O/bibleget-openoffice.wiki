@@ -34,7 +34,7 @@ The process is pretty much the same for LibreOffice, which simply uses it's own 
       During installation it will ask for the Java environment to use for Netbeans, make sure you specify the path to the JDK 11 on your system (such as `/usr/lib/jvm/java-11-openjdk-amd64`).
       Netbeans will be installed to your user folder. If you want to launch netbeans by simply typing "netbeans" from anywhere you also need to create a symlink: 
       ```bash
-      sudo ln -s /home/yourusername/netbeans-11.3/netbeans/bin/netbeans /usr/local/bin/netbeans`
+      sudo ln -s ~/netbeans-11.3/netbeans/bin/netbeans /usr/local/bin/netbeans
       ```
       Then you can launch netbeans with: 
       ```bash
