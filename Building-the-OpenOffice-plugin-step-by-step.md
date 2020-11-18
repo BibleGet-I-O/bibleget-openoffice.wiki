@@ -1,4 +1,4 @@
-Welcome to the bibleget-openoffice wiki! Here developers can see how to setup the development environment in order to succeed in building locally the BibleGet plugin for Open Office, and thus proceed to contribute to the development themselves.
+This will guide you through setting up your development environment in order to test a build of the OpenOffice plugin. It is perhaps slightly different than for a standalone Java project, since this Java project depends on the OpenOffice environment.
 
 The process is pretty much the same for LibreOffice, which simply uses it's own SDK. So far the x86 build for Windows is working, as builds are tested and debugged on other platforms more information can be added to this wiki.
 
