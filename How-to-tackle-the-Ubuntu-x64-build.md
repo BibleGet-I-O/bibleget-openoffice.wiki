@@ -1,7 +1,7 @@
 Premise, I'm only talking about the x64 build, because for my own sanity I need to tackle one thing at a time.
-Since I'm rewriting some plugin code in order for the build to work on Ubuntu, I'm taking it one step at a time and just worrying about x64 for now (which I believe will be the majority of platforms out there, I don't think hardly anyone will be using an x86 Ubuntu).
+Since I'm rewriting some plugin code in order for the build to work on Ubuntu, I'm taking it one step at a time and just worrying about x64 for now (which I believe will be the majority of platforms out there, I don't think hardly anyone will be using an x86 Linux nowadays).
 
-In order for the Ubuntu build to succeed, the following steps were necessary:
+In order for the Linux build to succeed, the following steps were necessary:
 
 1. Once the JCEF files are downloaded and placed into the user folder, environment variables need to be set (for example in the user's .bashrc profile):
     ```bash
@@ -16,4 +16,4 @@ In order for the Ubuntu build to succeed, the following steps were necessary:
 
 4. `jcef_helper` and `chrome-sandbox` need to be made executable after they're copied to the `~/.BibleGetOpenOfficePlugin/JCEF` folder
 
-This process should be automated by the plugin.
+This process should currently be automated by the plugin...
