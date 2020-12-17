@@ -13,7 +13,6 @@ The process is pretty much the same for LibreOffice, which simply uses it's own 
       cd desktop-integration
       sudo dpkg -i *.deb
       ```
-      _(Substitute 4.1.7 with 4.1.8 if you are building on Linux.)_
       
       By default, this will install/update Apache OpenOffice in your /opt directory (`/opt/openoffice4/`).
 
