@@ -1,6 +1,6 @@
 This will guide you through setting up your development environment in order to test a build of the OpenOffice plugin. It is perhaps slightly different than for a standalone Java project, since this Java project depends on the OpenOffice environment.
 
-The process is pretty much the same for LibreOffice, which simply uses it's own SDK. So far the x86 build for Windows is working, as builds are tested and debugged on other platforms more information can be added to this wiki.
+The process is pretty much the same for LibreOffice, which simply uses it's own SDK. So far the x86 build for Windows is working. As builds are tested and debugged on other platforms more information can be added to this wiki.
 
 1. Install **Apache Open Office** and the corresponding **AOO SDK**. As of the writing of this document, these are 4.1.7. In the meantime version 4.1.8 has been released and is required for the Linux build. You can download the installer here: https://www.openoffice.org/download/index.html (choose your Operating System and click on Download Full Installation; for simplicity in the development environment I suggest choosing the English version, language packs can be added after). From the same page click on the "Software Development Kit" link in the right sidebar (which links here: https://openoffice.apache.org/downloads.html ) and download the SDK with the same version number as the OpenOffice you downloaded.
     * If installing in Ubuntu, if you have downloaded the two `tar.gz` files to say your `/tmp` folder, you can install like this:
