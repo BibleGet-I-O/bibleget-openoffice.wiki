@@ -8,6 +8,6 @@ For those who do have experience in building Java projects, you may find a few w
 
 To setup your environment please follow the steps in this guide:
 
-* https://github.com/BibleGet-I-O/bibleget-openoffice/wiki/Setting-up-the-Development-Environment
+* https://github.com/BibleGet-I-O/bibleget-openoffice/wiki/Building-the-OpenOffice-plugin-step-by-step
 
 The steps indicated in the guide require usage of the Netbeans IDE, simply because the _**Apache OpenOffice plugin for Netbeans**_ assists in setting up the environment for building plugins for OpenOffice. Would it be possible to use a different IDE? I'm sure it would, but that would require testing. I would suggest to simply follow the steps in the guide using the Netbeans IDE in order to succeed in your first build. Once you have succeeded in building and running the plugin inside of OpenOffice, and you have an understanding of what is happening and what is needed, you are more than welcome to try the build process in a different IDE, and you may then contribute to this wiki with the information necessary for building with the IDE of your choice. Until then, please just follow the guide!
