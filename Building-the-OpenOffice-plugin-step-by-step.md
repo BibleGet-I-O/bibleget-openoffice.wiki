@@ -6,8 +6,8 @@ The process is pretty much the same for LibreOffice, which simply uses it's own 
     * If installing in Ubuntu, if you have downloaded the two `tar.gz` files to say your `/tmp` folder, you can install like this:
       ```bash
       cd /tmp
-      tar -xvzf Apache_OpenOffice_4.1.7_Linux_x86-64_install-deb_en-US.tar.gz
-      tar -xvzf Apache_OpenOffice-SDK_4.1.7_Linux_x86-64_install-deb_en-US.tar.gz
+      tar -xvzf Apache_OpenOffice_4.1.8_Linux_x86-64_install-deb_en-US.tar.gz
+      tar -xvzf Apache_OpenOffice-SDK_4.1.8_Linux_x86-64_install-deb_en-US.tar.gz
       cd en-US/DEBS
       sudo dpkg -i *.deb
       cd desktop-integration
