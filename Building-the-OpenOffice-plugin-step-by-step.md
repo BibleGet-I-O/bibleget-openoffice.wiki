@@ -134,25 +134,7 @@ Each OS-build branch of the project should have it's own versions of the followi
     * _for Linux x86 we need more information_
     * _for MacOS we need more information_ 
 
-1. If building for Linux x64, a number of system dependencies will need to be met especially if the Chrome browser is not already installed on the system. Also some environment variables need to be set, I would add them to your bashrc profile for now, then we'll have to figure out how to handle all this for the end user of the plugin:
-    ```bash
-    sudo apt-get update && apt-get install gconf-service libasound2 libatk1.0-0 libatk-bridge2.0-0 libc6 libcairo2 libcups2 libdbus-1-3 libexpat1 libfontconfig1 libgcc1 libgconf-2-4 libgdk-pixbuf2.0-0 libglib2.0-0 libgbm-dev libgtk-3-0 libnspr4 libpango-1.0-0 libpangocairo-1.0-0 libstdc++6 libx11-6 libx11-xcb1 libxcb1 libxcomposite1 libxcursor1 libxcursor-dev libxdamage1 libxext6 libxfixes3 libxi6 libxrandr2 libxrender1 libxss1 libxtst6 ca-certificates fonts-liberation libappindicator1 libnss3 lsb-release xdg-utils
-
-    cd ~
-    nano .bashrc
-    ```
-    And add this to your bash profile:
-    ```bash
-    export LD_LIBRARY_PATH=~/.BibleGetOpenOfficePlugin/JCEF
-    export LD_PRELOAD=libcef.so
-    ```
-    If using nano to edit your bash profile, save with `CTRL+o` and exit with `CTRL+x`.
-    You will probably have to logout and back in for these environment variables to be picked up.
-    There are also two libraries needed by JCEF, which OpenOffice also uses. This means that the libraries used by OpenOffice will be loaded and used first. JCEF requires `libnss3.so` and `libnssutil3.so` of at least version **3.22**, however up until OpenOffice 4.1.7 these libraries are at version **3.14**. In version 4.1.8 OpenOffice will update these libraries to version **3.29**, so we'll be good to go for OpenOffice 4.1.8 (which is actually about to come out). So for OpenOffice 4.1.7 we actually have to overwrite these libraries:
-    ```bash
-    sudo cp /usr/lib/x86_64-linux-gnu/libnss3.so /opt/openoffice4/program/libnss3.so
-    sudo cp /usr/lib/x86_64-linux-gnu/libnssutil3.so /opt/openoffice4/program/libnssutil3.so
-    ```
+1. If building for Linux x64, a number of system dependencies will need to be met especially if the Chrome browser is not already installed on the system. Also some environment variables need to be set. However this should be taken care of during installation of the plugin.
 
 1. The Development environment should now be complete. Right clicking on the project, there should be some context menu items from the AOO extension for Netbeans (probably near the bottom of the list):
     * Debug the extension in Apache Open Office
